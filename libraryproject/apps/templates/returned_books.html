@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="{% static 'css/returned_book.css' %}">
+
+</head>
+<body>
+
+    {% include 'navbar.html' %}
+
+
+    <div class="table-container">
+    <table>
+        <tr>
+            <th>Book</th>
+            <th>User</th>
+            <th>Borrow Date</th>
+            <th>Return Date</th>
+             <th>Due Date</th>
+            <th>Fine Amount</th>
+            <th>Status</th>
+            <th>Fine Status</th>
+        </tr>
+
+        {% for b in books %}
+        <tr>
+            <td>{{ b.book.title }}</td>
+            <td>{{ b.user.username }}</td>
+            <td>{{ b.borrow_date }}</td>
+            <td>{{ b.return_date }}</td>
+             <td>{{ b.due_date }}</td>
+            <td>
+                {% if b.fine_amount > 0 %}
+                    <span class="fine">₹{{ b.fine_amount }}</span>
+                {% else %}
+                    <span class="no-fine">No Fine</span>
+                {% endif %}
+            </td>
+            <td>
+                <span class="status-returned">Returned</span>
+            </td>
+            
+           <td>
+    {% if b.fine_amount == 0 %}
+        <span class="no-fine">No Fine</span>
+
+    {% elif b.fine_paid %}
+        <span class="paid">Paid</span>
+
+    {% else %}
+        <span class="not-paid">Not Paid</span>
+    {% endif %}
+</td>
+
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No returned books</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+    
+</body>
+</html>

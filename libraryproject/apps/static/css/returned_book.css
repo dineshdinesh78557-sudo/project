@@ -1,0 +1,86 @@
+/* =========================
+   NAVBAR
+========================= */
+body{
+    margin: 0;
+        padding-top: 70px;
+
+}
+
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+.table-container {
+    width: 95%;
+    margin: 30px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   TABLE
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+table th {
+    background: #0d6efd;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+}
+
+table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:hover {
+    background: #f1f5ff;
+}
+
+/* =========================
+   FINE STYLES
+========================= */
+.fine {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.no-fine {
+    color: #198754;
+    font-weight: bold;
+}
+
+/* =========================
+   STATUS BADGE
+========================= */
+.status-returned {
+    background: #d1e7dd;
+    color: #0f5132;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}

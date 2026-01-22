@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/book_detail.css' %}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="book-container">
+    <div class="book-card">
+
+        <!-- Book Image -->
+        <div class="book-image">
+            {% if book.image %}
+                <img src="{{ book.image.url }}" alt="{{ book.title }}">
+            {% else %}
+                <img src="{% static 'image/no-book.png' %}" alt="No Image">
+            {% endif %}
+        </div>
+
+        <!-- Book Details -->
+        <div class="book-details">
+            <h1>{{ book.title }}</h1>
+
+            <p><strong>Author:</strong> {{ book.author_name }}</p>
+            <p><strong>Category:</strong> {{ book.category_name }}</p>
+            <p><strong>Quantity:</strong> {{ book.quantity }}</p>
+
+            <p class="status">
+                <strong>Status:</strong>
+                {% if book.is_available %}
+                    <span class="available">Available</span>
+                {% else %}
+                    <span class="unavailable">Not Available</span>
+                {% endif %}
+            </p>
+
+            <div class="description">
+                <h3>Description</h3>
+                <p>{{ book.description }}</p>
+            </div>
+
+           
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

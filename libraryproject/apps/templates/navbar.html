@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+
+    {% if request.user.is_superuser %}
+        <div class="logo">📚 Library Admin</div>
+    {% else %}
+        <div class="logo">📚 Library System</div>
+    {% endif %}
+
+    <!-- HAMBURGER MENU -->
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <!-- NAV LINKS -->
+    <ul class="nav-links" id="navLinks">
+        {% if request.user.is_superuser %}
+            <li><a href="{% url 'admin_dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'Author_add' %}">Authors</a></li>
+            <li><a href="{% url 'Category_add' %}">Categories</a></li>
+        {% else %}
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        {% endif %}
+
+        <li><a href="{% url 'book_add' %}">Books</a></li>
+        <li><a href="{% url 'borrowed_books' %}">Borrowed Books</a></li>
+        <li><a href="{% url 'returned_books' %}">Returned Books</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+    </ul>
+
+</nav>
+
+<!-- ===== JS (MUST BE HERE) ===== -->
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/Author.css' %}">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+  {% include "navbar.html" %}
+
+    <div class="container">
+
+        <!-- ================= FORM ================= -->     
+         
+        <form class="author-form" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_name">Author Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_bio">Bio</label>
+                {{ form.bio }}
+            </div>
+
+            <button class="btn-submit" type="submit">Submit</button>
+        </form>
+
+        <!-- ================= TABLE ================= -->
+             <!-- <table class="book-table" border="1"> -->
+
+        <table class="author-table" border="1">
+            <thead>
+                <tr>
+                    <th>Author ID</th>
+                    <th>Name</th>
+                    <th>Bio</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ i.id }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.bio }}</td>
+                    <td>
+                        <a class="edit" href="{% url 'Author-edit' i.id %}">Edit</a>
+                        <a class="delete" href="{% url 'Author-delete' i.id %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>

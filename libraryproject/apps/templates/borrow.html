@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrowed Books</title> 
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/borrow.css' %}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+{% include "navbar.html" %}
+
+<!-- ================= TABLE ================= -->
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+
+            {% if request.user.is_superuser %}
+                <th>User</th>
+            {% endif %}
+
+            <th>Book</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+      
+
+            {% if not request.user.is_superuser %}
+                <th>Action</th>
+            {% endif %}
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for i in data %}
+        <tr>
+            <td>{{ i.id }}</td>
+
+            {% if request.user.is_superuser %}
+                <td>{{ i.user.username }}</td>
+            {% endif %}
+
+            <td>{{ i.book.title }}</td>
+            <td>{{ i.borrow_date }}</td>
+            <td>{{ i.due_date }}</td>
+            
+ 
+   
+
+
+
+            {% if not request.user.is_superuser %}
+                <td>
+                    <a href="{% url 'return_book' i.id %}">Return</a>
+                </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+           <td colspan="{% if request.user.is_superuser %}5{% else %}5{% endif %}">
+    No borrowed books found.
+</td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>

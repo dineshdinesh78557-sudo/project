@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/books.css' %}">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    {% include 'navbar.html' %}
+
+    <!-- ================= FORM (ADMIN ONLY) ================= -->
+     <h1 style="text-align: center;">ADD BOOK</h1>
+    {% if request.user.is_superuser %}
+<form class="book-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="id_title">Title</label>
+        {{ form.title }}
+    </div>
+
+    <div class="form-group">
+        <label for="id_author">Author</label>
+        {{ form.author_name }}
+    </div>
+
+    <div class="form-group">
+        <label for="id_quantity">Quantity</label>
+        {{ form.quantity }}
+    </div>
+
+     <div class="form-group">
+        <label for="id_category_name">Category</label>
+        {{ form.category_name }}
+    </div>
+     <div class="form-group">
+        <label for="id_image">Image</label>
+        {{ form.image }}
+    </div>
+     <div class="form-group">
+        <label for="id_description">Description</label>
+        {{ form.description }}
+    </div>
+
+    <div class="checkbox-group">
+        
+        {{ form.is_available }}
+        <label for="id_is_available">Is Available</label>
+    </div>
+
+    <button class="btn-submit" type="submit">Submit</button>
+</form>
+{% endif %}
+
+    <!-- ================= BOOK TABLE ================= -->
+    <table class="book-table" border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+
+            {% if request.user.is_superuser %}
+                <th>Quantity</th>
+                <th>Available</th>
+                <th>Image</th>
+                <th>Action</th>
+            {% else %}
+                <th>Borrow</th>
+            {% endif %}
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for i in data %}
+        <tr>
+            <td>{{ i.id }}</td>
+
+            <!-- Title clickable for everyone -->
+            <td>
+                <a href="{% url 'view_book' i.id %}">{{ i.title }}</a>
+            </td>
+
+            <td>{{ i.author_name }}</td>
+
+            {% if request.user.is_superuser %}
+                <td>{{ i.quantity }}</td>
+                <td>
+                    {% if i.is_available %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if i.image %}
+                        <img src="{{ i.image.url }}" alt="{{ i.title }}" height="80" width="60">
+                    {% else %}
+                        <img src="{% static 'image/book_image.jpg' %}" height="80" width="60">
+                    {% endif %}
+                </td>
+
+                <!-- ✅ Action Buttons -->
+                <td>
+                    <a class="view" href="{% url 'view_book' i.id %}">View</a>
+                    <a class="edit" href="{% url 'book-edit' i.id %}">Edit</a>
+                    <a class="delete" href="{% url 'book-delete' i.id %}"
+                       onclick="return confirm('Are you sure you want to delete this book?');">
+                        Delete
+                    </a>
+                </td>
+
+            {% else %}
+                <td>
+                    {% if i.quantity > 0 %}
+                        <a class="borrow" href="{% url 'borrow_book' i.id %}">Borrow</a>
+                    {% else %}
+                        <span class="not-available">Not Available</span>
+                    {% endif %}
+                </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+    <!-- ================= MESSAGES ================= -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</body>
+</html>

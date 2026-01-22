@@ -1,0 +1,46 @@
+ <!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>User Signup</title>
+    <link rel="stylesheet" href="{% static 'css/user_signup.css' %}">
+</head>
+<body>
+
+<h2>USER SIGNUP FORM</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label>User Name</label><br>
+    <input type="text" placeholder="Enter Full Name" name="username"><br><br>
+
+    <label>Email ID</label><br>
+    <input type="email" placeholder="Enter Email" name="email"><br><br>
+
+    <label>Password</label><br>
+    <input type="password" placeholder="Enter Password" name="password"><br><br>
+
+    <label>Confirm Password</label><br>
+    <input type="password" placeholder="Confirm Password" name="password1"><br><br>
+    <a href="{% url 'home' %}">login</a>
+
+
+    <button type="submit">SIGN UP</button>
+</form>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+</body>
+</html> 
+  
+
+   

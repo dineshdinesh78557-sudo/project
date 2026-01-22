@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/dashboards.css' %}">
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+
+{% include 'navbar.html' %}
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard">
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card blue">
+            <h3>Total Books</h3>
+            <p>{{ total_books }}</p>
+        </div>
+
+        <div class="card green">
+            <h3>Borrowed</h3>
+            <p>{{ borrowed_count }}</p>
+        </div>
+
+        <div class="card orange">
+            <h3>Overdue</h3>
+            <p>{{ overdue_books }}</p>
+        </div>
+
+        <div class="card red">
+            <h3>Total Fine (₹)</h3>
+            <p>{{ total_fine }}</p>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-section">
+        <h2>My Borrowed Books</h2>
+
+        <table>
+            <tr>
+                <th>Book</th>
+                <th>Borrow Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+            </tr>
+
+            {% for b in borrowed_books %}
+            <tr>
+                <td>{{ b.book.title }}</td>
+                <td>{{ b.borrow_date }}</td>
+                <td>{{ b.due_date }}</td>
+                <td>
+                    {% if b.due_date < today %}
+                        <span class="status overdue">Overdue</span>
+                    {% else %}
+                        <span class="status active">Active</span>
+                    {% endif %}
+                </td>
+                <td>₹ {{ b.fine_amount }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="empty">No borrowed books</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

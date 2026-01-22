@@ -1,0 +1,68 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/Category.css' %}">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+ {% include "navbar.html" %}
+
+    <div class="container">
+
+        <!-- ================= FORM ================= -->
+        <form class="category-form" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_category_name">Category Name</label>
+                {{ form.category_name }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_description">Description</label>
+                {{ form.description }}
+            </div>
+
+            <button class="btn-submit" type="submit">Submit</button>
+        </form>
+
+        <!-- ================= TABLE ================= -->
+        <table class="category-table" border="1">
+       
+            <thead>
+                <tr>
+                    <th>Category ID</th>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ i.id }}</td>
+                    <td>{{ i.category_name }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>
+                        <a class="edit" href="{% url 'Category-edit' i.id %}">Edit</a>
+                        <a class="delete" href="{% url 'Category-delete' i.id %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>
+
